@@ -21,8 +21,8 @@ export const register = async (req, res) => {
 
         res.cookie('token', token, {
             httpOnly: true,
-            secure: config.NODE_ENV === 'production',
-            sameSite: config.NODE_ENV === 'production' ? 'strict' : 'lax',
+            secure: true,
+            sameSite: 'none',
             maxAge: 7 * 24 * 60 * 60 * 1000
         });
         
@@ -50,8 +50,8 @@ export const studentLogin = async (req, res) => {
 
         res.cookie('token', token, {
             httpOnly: true,
-            secure: config.NODE_ENV === 'production',
-            sameSite: config.NODE_ENV === 'production' ? 'strict' : 'lax',
+            secure: true,
+            sameSite: 'none',
             maxAge: 7 * 24 * 60 * 60 * 1000
         });
 
@@ -80,8 +80,8 @@ export const instructorLogin = async (req, res) => {
 
         res.cookie('token', token, {
             httpOnly: true,
-            secure: config.NODE_ENV === 'production',
-            sameSite: config.NODE_ENV === 'production' ? 'strict' : 'lax',
+            secure: true,
+            sameSite: 'none',
             maxAge: 7 * 24 * 60 * 60 * 1000
         });
 
@@ -109,8 +109,8 @@ export const adminLogin = async (req, res) => {
 
         res.cookie('token', token, {
             httpOnly: true,
-            secure: config.NODE_ENV === 'production',
-            sameSite: config.NODE_ENV === 'production' ? 'strict' : 'lax',
+            secure: true,
+            sameSite: 'none',
             maxAge: 7 * 24 * 60 * 60 * 1000
         });
 
@@ -124,8 +124,8 @@ export const logout = async (req, res) => {
     try{
         res.clearCookie('token', {
             httpOnly: true,
-            secure: config.NODE_ENV === 'production',
-            sameSite: config.NODE_ENV === 'production' ? 'strict' : 'lax',
+            secure: true,
+            sameSite: 'none',
             maxAge: 0
         });        
         return res.status(200).json({message: 'Logout successful'});
