@@ -9,8 +9,32 @@ import enrollmentRouter from './routes/enrollment.routes.js';
 import config from './config/config.js';
 const app = express()
 
+const allowedOrigins = [
+    'http://localhost:5173',
+    'https://lms-client-blush.vercel.app',
+    'https://lms-client-nine-lemon.vercel.app'
+];
+
+if (config.CLIENT_URL) {
+    allowedOrigins.push(config.CLIENT_URL.trim().replace(/^['"]|['"]$/g, ''));
+}
+
 app.use(cors({
-    origin: config.CLIENT_URL || 'http://localhost:5173',
+    origin: function (origin, callback) {
+        if (!origin) return callback(null, true);
+        
+        const isAllowed = allowedOrigins.some(allowed => {
+            const cleanOrigin = origin.trim().replace(/\/$/, '');
+            const cleanAllowed = allowed.trim().replace(/\/$/, '');
+            return cleanOrigin.toLowerCase() === cleanAllowed.toLowerCase();
+        });
+        
+        if (isAllowed) {
+            callback(null, true);
+        } else {
+            callback(new Error(`Origin ${origin} not allowed by CORS`));
+        }
+    },
     credentials: true
 }));
 app.use(cookieParser());
