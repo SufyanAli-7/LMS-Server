@@ -55,7 +55,16 @@ export const studentLogin = async (req, res) => {
             maxAge: 7 * 24 * 60 * 60 * 1000
         });
 
-        return res.status(200).json({message: 'Login successful'});
+        return res.status(200).json({
+            message: 'Login successful',
+            token,
+            user: {
+                _id: user._id,
+                name: user.name,
+                email: user.email,
+                role: user.role
+            }
+        });
     }catch(error){
         return res.status(500).json({message: error.message});
     }
@@ -85,7 +94,16 @@ export const instructorLogin = async (req, res) => {
             maxAge: 7 * 24 * 60 * 60 * 1000
         });
 
-        return res.status(200).json({message: 'Login successful'});
+        return res.status(200).json({
+            message: 'Login successful',
+            token,
+            user: {
+                _id: user._id,
+                name: user.name,
+                email: user.email,
+                role: user.role
+            }
+        });
     }catch(error){
         return res.status(500).json({message: error.message});
     }
@@ -114,7 +132,16 @@ export const adminLogin = async (req, res) => {
             maxAge: 7 * 24 * 60 * 60 * 1000
         });
 
-        return res.status(200).json({message: 'Login successful'});
+        return res.status(200).json({
+            message: 'Login successful',
+            token,
+            user: {
+                _id: user._id,
+                name: user.name,
+                email: user.email,
+                role: user.role
+            }
+        });
     }catch(error){
         return res.status(500).json({message: error.message});
     }

@@ -56,7 +56,10 @@ export const getCourseLessons = async (req, res) => {
         // Let's determine if caller has full video access
         let hasVideoAccess = false;
 
-        const token = req.cookies?.token;
+        let token = req.cookies?.token;
+        if (!token && req.headers.authorization && req.headers.authorization.startsWith('Bearer ')) {
+            token = req.headers.authorization.split(' ')[1];
+        }
         if (token) {
             try {
                 const decodedToken = jwt.verify(token, config.JWT_SECRET);
